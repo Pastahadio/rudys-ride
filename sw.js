@@ -1,4 +1,4 @@
-const C='rudy-v1.3';const F=['./','index.html','apple-touch-icon.png','icon-192.png','icon-512.png','manifest.webmanifest'];
+const C='rudy-v1.4';const F=['./','index.html','apple-touch-icon.png','icon-192.png','icon-512.png','manifest.webmanifest'];
 // Von v1.1 (ohne Update-Meldung) sofort übernehmen, ab v1.2 auf "Neu laden" warten
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>caches.has('rudy-v1.1')).then(old=>{if(old)return self.skipWaiting()}))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
